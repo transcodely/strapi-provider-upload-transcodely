@@ -294,6 +294,13 @@ export async function startMockServer(options: MockServerOptions = {}): Promise<
   });
 
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  // The suites close their servers in a file-level `after()`. On Node 18 (the
+  // engines floor) the runner only reaches that hook once the event loop is
+  // otherwise idle, which a listening server never is, so the process waited
+  // forever: the 18.17 CI leg hung until GitHub cancelled it after six hours.
+  // An unref'd server cannot hold the process open; in-flight requests still
+  // do, so no test loses its server early.
+  server.unref();
   const address = server.address() as AddressInfo;
   baseUrl = `http://127.0.0.1:${address.port}`;
 
