@@ -1,10 +1,8 @@
 # strapi-provider-upload-transcodely
+A [Strapi v5](https://strapi.io) upload provider that hosts **video** uploads on [Transcodely](https://www.transcodely.com) (adaptive HLS, a hosted player page, a poster, optional AI captions) and passes every other file to your normal provider. Docs: [Uploading videos](https://www.transcodely.com/docs/api-reference/videos#upload-large-files-with-multipart).
 
-A [Strapi v5](https://strapi.io) upload provider that sends **video** uploads to
-[Transcodely](https://transcodely.com) — adaptive HLS, a hosted player page, a poster and
-optional AI captions — and passes **everything else** (images, PDFs, the image formats Strapi
-generates) to a normal fallback provider, so the rest of your media library keeps working exactly
-as it did.
+Images, PDFs and the image formats Strapi generates go to the fallback provider, so the rest of
+your media library keeps working exactly as it did.
 
 - Videos go up through Transcodely's multipart upload RPCs: create → PUT each part → complete.
 - `file.url` becomes the player page URL, so the editor gets a working link the moment the upload
@@ -335,7 +333,7 @@ corrupt file.
 ### Billing
 
 Uploading a video creates a real transcoding job and it is billed. `autoCaptions` adds a
-per-source-minute fee. `hoverPreviews` is free. Set a [monthly spend limit](https://transcodely.com/docs) on the app before you point
+per-source-minute fee. `hoverPreviews` is free. Set a [monthly spend limit](https://www.transcodely.com/docs/core-concepts/spend-limits) on the app before you point
 a production Strapi at it.
 
 ---
@@ -351,11 +349,14 @@ npm test
 
 Tests run against a mock Connect-RPC server on loopback and never reach the network.
 
+Releases are cut by hand and published by CI when a `v…` tag is pushed; see
+[RELEASING.md](RELEASING.md).
+
 ## Support
 
 Community integration, maintained by Transcodely. Issues and pull requests are welcome at
 [github.com/transcodely/strapi-provider-upload-transcodely](https://github.com/transcodely/strapi-provider-upload-transcodely).
-For API questions: [transcodely.com/docs](https://transcodely.com/docs) or support@transcodely.com.
+For API questions: [transcodely.com/docs](https://www.transcodely.com/docs) or support@transcodely.com.
 
 ## License
 
